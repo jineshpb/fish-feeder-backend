@@ -1,0 +1,16 @@
+{
+  "name": "fish-feed-local-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dedicated local backend for fish feeder mobile app",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2"
+  }
+}
