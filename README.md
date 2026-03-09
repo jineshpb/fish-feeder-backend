@@ -44,25 +44,39 @@ docker build -t fish-feed-local-backend .
 docker run --env-file .env -p 8787:8787 fish-feed-local-backend
 ```
 
-## 4) Deploy in Coolify
+## 4) Run with Docker Compose
 
-- Root directory: `local-backend`
-- Dockerfile path: `local-backend/Dockerfile`
-- Port expose: `8787`
-- Add all `.env` keys in Coolify environment settings
+```bash
+docker compose up -d --build
+docker compose logs -f
+```
 
-## 5) Point Expo App to This Backend
+Stop:
+
+```bash
+docker compose down
+```
+
+## 5) Deploy in Coolify
+
+- Recommended: use `local-backend/docker-compose.yml` as a Docker Compose service.
+- If using Dockerfile mode:
+  - Root directory: `local-backend`
+  - Dockerfile path: `local-backend/Dockerfile`
+  - Port expose: `8787`
+- Add all `.env` keys in Coolify environment settings.
+
+## 6) Point Expo App to This Backend
 
 In Expo `.env`, set:
 
 ```env
 EXPO_PUBLIC_N8N_BASE_URL=https://<your-cloud-n8n-domain>
-EXPO_PUBLIC_N8N_LOCAL_BASE_URL=http://<backend-lan-ip>:8787
 EXPO_PUBLIC_NODE_BACKEND_BASE_URL=http://<backend-lan-ip>:8787
 EXPO_PUBLIC_N8N_API_KEY=<same API_KEY as backend>
 EXPO_PUBLIC_API_TARGET=backend
 ```
 
-Keep `EXPO_PUBLIC_N8N_BASE_URL` pointed at your cloud n8n as backup, keep `EXPO_PUBLIC_N8N_LOCAL_BASE_URL` for local n8n, and use `EXPO_PUBLIC_NODE_BACKEND_BASE_URL` + `EXPO_PUBLIC_API_TARGET=backend` for the dedicated Node backend.
+Keep `EXPO_PUBLIC_N8N_BASE_URL` pointed at your cloud n8n as backup, and use `EXPO_PUBLIC_NODE_BACKEND_BASE_URL` + `EXPO_PUBLIC_API_TARGET=backend` for the dedicated Node backend.
 
 No app path changes needed because backend serves `/webhook/fish/*`.
